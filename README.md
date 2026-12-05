@@ -86,8 +86,8 @@ claude plugin update nagi-skills@nagi-studio
 | [`de-slop`](./skills/rookie/de-slop) | 给做好的界面去 AI 味：截图，对着清单一条条做减法，改到每条都过；清单参考了 [@dingyi](https://x.com/dingyi/status/2115790005423734818) 整理的 AI 味前端特征。 | [<img src="./assets/videos/BV1pbxr6REJi.jpg" width="240" alt="📺">](https://www.bilibili.com/video/BV1pbxr6REJi) |
 | [`tidy`](./skills/rookie/tidy) | 项目变大、agent 开始改东忘西时，给项目做一次大扫除：同一条规矩收成一处，清掉死代码和废话注释，装上超过 5,000 token 就拒绝提交的钩子，给 AGENTS.md 和工具瘦身。<br><sub>来源：文件大小钩子来自 Matt Pocock 的[提交前钩子](https://x.com/mattpocockuk/status/2111708560715292675)。</sub> | [<img src="./assets/videos/BV1Gu4L6iEdc.jpg" width="240" alt="📺">](https://www.bilibili.com/video/BV1Gu4L6iEdc) |
 | [`checkup`](./skills/rookie/checkup) | 给 agent 装的 skill、MCP、plugin 和 hook 做体检：统计近 30 天用了几次、常驻占多少上下文（取决于日志读不读得到）、哪些配置已经失效，你确认后再可逆地停用。Codex 和 DeepSeek Harness（DSH）有现成脚本，其他 harness 由 agent 现场找日志；Claude Code 直接用官方 `/doctor`。 | [<img src="./assets/videos/BV1VbytzAE2D.jpg" width="240" alt="📺">](https://www.bilibili.com/video/BV1VbytzAE2D) |
-| [`team`](./skills/rookie/team) | 把活派给别家的 AI 当子代理：让它们查资料、换一家审代码，或者把一个大任务拆开，让几家同时写。照你自己的模型表挑人，还没建表也能照常派。 | 待发布 |
-| [`setup-team`](./skills/rookie/setup-team) | 一步步建一张你自己的模型表：查本机装了哪些 AI 工具，问你的订阅和每家擅长什么，打分，再把派活命令都试跑一遍，写成每个新对话自动加载的设置文件，`team` 照它挑人。<br><sub>来源：「单独一个 setup skill 写出设置文件，干活的 skill 读不到就用默认值」这个结构来自 Poteto 的 pstack 里的 [setup-pstack](https://github.com/cursor/plugins/tree/main/pstack/skills/setup-pstack)。</sub> | 待发布 |
+| [`team`](./skills/rookie/team) | 把活派给别家的 AI 当子代理：让它们查资料、换一家审代码，或者把一个大任务拆开，让几家同时写。照你自己的模型表挑人，还没建表也能照常派。 | [<img src="./assets/videos/BV1R3CwzREs6.jpg" width="240" alt="📺">](https://www.bilibili.com/video/BV1R3CwzREs6) |
+| [`setup-team`](./skills/rookie/setup-team) | 一步步建一张你自己的模型表：查本机装了哪些 AI 工具，问你的订阅和每家擅长什么，打分，再把派活命令都试跑一遍，写成每个新对话自动加载的设置文件，`team` 照它挑人。<br><sub>来源：「单独一个 setup skill 写出设置文件，干活的 skill 读不到就用默认值」这个结构来自 Poteto 的 pstack 里的 [setup-pstack](https://github.com/cursor/plugins/tree/main/pstack/skills/setup-pstack)。</sub> | [<img src="./assets/videos/BV1R3CwzREs6.jpg" width="240" alt="📺">](https://www.bilibili.com/video/BV1R3CwzREs6) |
 
 ## 维护
 
