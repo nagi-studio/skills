@@ -2,6 +2,9 @@
 
 [中文](./README.md) · **English**
 
+> [!IMPORTANT]
+> **Try first, then star.** Please don't star this repo on arrival. Star it once you have used a skill and it actually helped; if it stops being useful, feel free to unstar any time. That way the star count reflects real use and doesn't mislead the people who come after you.
+
 Companion skills for the Bilibili series *Re:从零开始的AI学习*. Each skill has an episode that explains why it works the way it does. [📺 Series (Chinese)](https://space.bilibili.com/312249633/lists/8719249?type=season)
 
 ## Install
@@ -83,6 +86,8 @@ For people just starting to build things with agents. These are really training 
 | [`de-slop`](./skills/rookie/de-slop) | Strips the AI-slop look from a finished UI: screenshot it, cut things back against a checklist until every item passes. The checklist draws on [@dingyi](https://x.com/dingyi/status/2115790005423734818)'s list of AI-slop frontend tells. | [<img src="./assets/videos/BV1pbxr6REJi.jpg" width="240" alt="📺">](https://www.bilibili.com/video/BV1pbxr6REJi) |
 | [`tidy`](./skills/rookie/tidy) | When the project grows and the agent starts losing track, give it a clean-up: keep each rule in one place, delete dead code and comments that restate the code, add a commit hook that rejects files over 5,000 tokens, and slim down AGENTS.md and the tools you have installed.<br><sub>Credit: the file-size hook comes from Matt Pocock's [pre-commit hook](https://x.com/mattpocockuk/status/2111708560715292675).</sub> | [<img src="./assets/videos/BV1Gu4L6iEdc.jpg" width="240" alt="📺">](https://www.bilibili.com/video/BV1Gu4L6iEdc) |
 | [`checkup`](./skills/rookie/checkup) | Audits the skills, MCP servers, plugins, and hooks installed in your agent: 30-day usage and resident context cost (where the logs are readable), plus stale configs, then disables what you confirm, reversibly. Codex and DeepSeek Harness (DSH) get a ready-made script; for other harnesses the agent finds the logs on the spot. Claude Code users can run the built-in `/doctor`. | [<img src="./assets/videos/BV1VbytzAE2D.jpg" width="240" alt="📺">](https://www.bilibili.com/video/BV1VbytzAE2D) |
+| [`team`](./skills/rookie/team) | Hands work to other vendors' AIs as subagents: research, a second-opinion code review from a different vendor, or one big task split up so several write in parallel. Picks models from your own model table, and still delegates before you have one. | Upcoming |
+| [`setup-team`](./skills/rookie/setup-team) | Builds your own model table step by step: checks which AI tools you have installed, asks about your subscriptions and what each model is good at, scores them, test-runs every delegation command, and writes a settings file every new session loads, which `team` picks models from.<br><sub>Credit: the structure (a separate setup skill writes a settings file; the working skill falls back to defaults without it) comes from [setup-pstack](https://github.com/cursor/plugins/tree/main/pstack/skills/setup-pstack) in Poteto's pstack.</sub> | Upcoming |
 
 ## Maintaining
 

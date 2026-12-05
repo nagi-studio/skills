@@ -1,0 +1,4 @@
+interface:
+  display_name: "Setup Team"
+  short_description: "一步步建一张你自己的模型表，team 派活时照它挑人"
+  default_prompt: "帮我建一张自己的模型表："

@@ -22,6 +22,8 @@
     "./skills/rookie/prove-it",
     "./skills/rookie/de-slop",
     "./skills/rookie/tidy",
-    "./skills/rookie/checkup"
+    "./skills/rookie/checkup",
+    "./skills/rookie/team",
+    "./skills/rookie/setup-team"
   ]
 }

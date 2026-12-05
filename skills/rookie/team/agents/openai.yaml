@@ -1,0 +1,4 @@
+interface:
+  display_name: "Team"
+  short_description: "按一张打分表挑模型，把活派给别家的 AI"
+  default_prompt: "这个活找哪个模型最合适？帮我派出去："
