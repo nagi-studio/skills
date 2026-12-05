@@ -8,7 +8,7 @@ description: 让 agent 拿证据交差，而不是只说一句「做好了」。
 ## 交差之前
 
 1. 跑项目的测试命令。现有测试确实测不到这次改动的行为，才补一个，写法见下面「写测试」。修 bug 不用每次都配一个回归测试。
-2. 改动用户看得见（网页、界面）：写一个 Playwright 浏览器测试，在真浏览器里把改过的流程点一遍，控制台一报错就算失败，每一步截一张图存进项目。没装浏览器：`npx playwright install chromium`，或者直接用本机 Chrome（`channel: 'chrome'`）。你自己带浏览器工具的话，也可以直接用。
+2. 改动用户看得见（网页、界面）：写一个 Playwright 浏览器测试，在真浏览器里把改过的流程点一遍，控制台一报错就算失败，每一步截一张图存进项目。没装浏览器：`npx playwright install chromium`，或者直接用本机 Chrome（`channel: 'chrome'`）。你自己带浏览器工具的话，也可以直接用。页面上有用脚本画出来的文字（图表、SVG 标签、canvas 叠层）时，截图不算证据，照 [references/measure-text.md](references/measure-text.md) 在浏览器里量文字有没有出界、有没有重叠，读完再交差。
 3. 有一项没通过，先修好，修完再交差。
 4. 交差按这个格式写：
 
