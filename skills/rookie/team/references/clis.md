@@ -4,7 +4,7 @@
 
 ## 怎么读这张表
 
-- **无头**：跑一轮就退出、答案打到标准输出的写法。所有工具都在结尾接 `</dev/null`。很多工具发现标准输入不是终端就会去读它，没有 `</dev/null` 会卡住，或者把别的内容拼进任务里。
+- **无头**：跑一轮就退出、答案打到标准输出的写法。macOS / Linux 所有工具都在结尾接 `</dev/null`（很多工具发现标准输入不是终端就会去读它，没有 `</dev/null` 会卡住，或把别的内容拼进任务里）。Windows PowerShell 的替代写法与编码/引号坑见 [windows.md](windows.md)。
 - **只读** 一列分四档：
   - **系统级**：操作系统沙箱拦写入，shell 命令也写不了文件。
   - **工具级**：写文件的工具被关掉或拦下，shell 靠规则或提示词约束，偶尔漏。
@@ -33,9 +33,9 @@
 | 工具 | 命令 | 无头 | 只读写法 | 只读 | 选模型 | 备注 |
 |---|---|---|---|---|---|---|
 | Claude Code | `claude` | `claude -p "<任务>"` | `--permission-mode plan` | 工具级 | `--model` | 只能用 Claude 模型 |
-| Codex CLI | `codex` | `codex exec "<任务>" -o "$OUT"` | `-s read-only --ignore-rules` | 系统级 | `-m` | 一定写 `-s read-only`，本机配置可能把默认改成可写；`--ignore-rules` 不加载本机放行规则 |
+| Codex CLI | `codex` | `codex exec "<任务>" -o "$OUT"` | `-s read-only --ignore-rules` | 系统级 | `-m` | 一定写 `-s read-only`，本机配置可能把默认改成可写；`--ignore-rules` 会跳过本机全部 `.rules`（含放行与禁止规则），按需使用 |
 | Grok Build | `grok` | `grok -p "<任务>"` | `--sandbox read-only` | 系统级 | `-m`，`--effort` | 能搜 X；仍可写 `~/.grok` 和临时目录；沙箱套不上时只警告、照常跑 |
-| Antigravity | `agy` | `agy -p "<任务>"` | `--mode plan` | 不严格 | `--model` | `-p` 要放最后，紧跟任务：`agy --mode plan -p "<任务>"`，写在别的参数前面会把下一个参数当成任务；`--sandbox` 只管终端命令；个人 Google 账号用它 |
+| Antigravity | `agy` | `agy -p "<任务>"` | `--mode plan` | 不严格 | `--model` | `-p` 要放最后，紧跟任务：`agy --mode plan -p "<任务>"`，写在别的参数前面会把下一个参数当成任务；`--sandbox` 只管终端命令且在 Windows 不可用时可能仅告警仍返回 0；无头读工作区外文件需加 `--add-dir`；个人 Google 账号用它 |
 | Gemini CLI | `gemini` | `gemini -p "<任务>"` | `--approval-mode plan` | 工具级 | `-m` | 2026 年 6 月 18 日起不再服务个人 Google 账号 |
 | Cursor CLI | `cursor-agent`，也叫 `agent` | `cursor-agent -p "<任务>"` | `--mode ask` | 工具级 | `--model` | 多家模型 |
 | GitHub Copilot CLI | `copilot` | `copilot -p "<任务>"` | 无现成参数，用 `--deny-tool` 关掉写工具 | 没有 | `--model` | `--sandbox` 只罩 shell，起不来会退回不沙箱 |
