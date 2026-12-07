@@ -15,7 +15,7 @@
 帮我安装 https://github.com/nagi-studio/skills 里的 skills
 ```
 
-> **Agent 请照做：** 运行 `npx skills@latest add nagi-studio/skills -g -y` 安装到用户全局目录。如果你是 Claude Code，也可以让用户运行 `/plugin marketplace add nagi-studio/skills` 和 `/plugin install nagi-skills@nagi-studio`。装完列出已安装的 skill，并提醒用户重启会话。
+> **Agent 请照做：** 运行 `npx skills@latest add nagi-studio/skills -g -y` 安装到用户全局目录。如果你是 Claude Code，也可以让用户运行 `/plugin marketplace add nagi-studio/skills` 和 `/plugin install nagi-skills@nagi-studio`。如果你是 WorkBuddy，这条命令装不进你的目录，请把仓库 `skills/` 下每个 skill 文件夹拷到 `~/.workbuddy/skills/`，海外版是 `~/.workbuddy-ai/skills/`。装完列出已安装的 skill，并提醒用户重启会话。
 
 自己装：
 
@@ -23,7 +23,7 @@
 npx skills@latest add nagi-studio/skills -g
 ```
 
-用的是 [skills CLI](https://github.com/vercel-labs/skills)，会自动识别本机装了哪些 agent（Claude Code、Codex、Cursor、Antigravity 等），装进各自的 skills 目录。`-g` 表示装到全局，所有项目都能用；去掉它就只装进当前项目。加 `-a <agent>` 可以指定某个 agent。
+用的是 [skills CLI](https://github.com/vercel-labs/skills)，会自动识别本机装了哪些 agent（Claude Code、Codex、Cursor、Antigravity 等），装进各自的 skills 目录，WorkBuddy 暂时不在里面，装法见下面。`-g` 表示装到全局，所有项目都能用；去掉它就只装进当前项目。加 `-a <agent>` 可以指定某个 agent。
 
 <details>
 <summary>Claude Code 也可以用插件装</summary>
@@ -35,6 +35,19 @@ npx skills@latest add nagi-studio/skills -g
 
 </details>
 
+<details>
+<summary>WorkBuddy 要自己拷一下</summary>
+
+WorkBuddy 只从自己的 `~/.workbuddy/skills/` 读 skill，不读各家共用的 `~/.agents/skills/`，所以 skills CLI 装不进去。最省事的办法是在 WorkBuddy 里把上面那句话发给它，让它自己拷。想自己动手，就在终端里运行：
+
+```bash
+d=$(mktemp -d) && git clone --depth 1 https://github.com/nagi-studio/skills "$d" && mkdir -p ~/.workbuddy/skills && cp -R "$d"/skills/*/* ~/.workbuddy/skills/
+```
+
+海外版把 `~/.workbuddy` 换成 `~/.workbuddy-ai`。Windows 上的目录是 `%USERPROFILE%\.workbuddy\skills\`。装完重启 WorkBuddy，到技能管理里看一眼有没有启用。以后更新，再跑一遍这条命令就行。
+
+</details>
+
 ## 更新
 
 装好的 skill 不会自己跟着仓库更新。仓库有新版本时，把这句话发给你的 agent：
@@ -43,7 +56,7 @@ npx skills@latest add nagi-studio/skills -g
 帮我更新 https://github.com/nagi-studio/skills 里的 skills
 ```
 
-> **Agent 请照做：** 对这个仓库里已安装的每个 skill 运行 `npx skills@latest update <skill 名> -g -y`。如果用户是用 Claude Code 插件装的，运行 `claude plugin marketplace update nagi-studio` 和 `claude plugin update nagi-skills@nagi-studio`。更新完提醒用户重启会话。
+> **Agent 请照做：** 对这个仓库里已安装的每个 skill 运行 `npx skills@latest update <skill 名> -g -y`。如果用户是用 Claude Code 插件装的，运行 `claude plugin marketplace update nagi-studio` 和 `claude plugin update nagi-skills@nagi-studio`。如果是 WorkBuddy，照安装时的办法再拷一遍，覆盖旧的。更新完提醒用户重启会话。
 
 自己更新：
 

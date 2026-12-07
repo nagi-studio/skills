@@ -15,7 +15,7 @@ Send this to your agent:
 Install the skills from https://github.com/nagi-studio/skills
 ```
 
-> **Agent, do this:** run `npx skills@latest add nagi-studio/skills -g -y` to install into the user's global skills directory. If you are Claude Code, you can instead ask the user to run `/plugin marketplace add nagi-studio/skills` and `/plugin install nagi-skills@nagi-studio`. When done, list the installed skills and remind the user to restart the session.
+> **Agent, do this:** run `npx skills@latest add nagi-studio/skills -g -y` to install into the user's global skills directory. If you are Claude Code, you can instead ask the user to run `/plugin marketplace add nagi-studio/skills` and `/plugin install nagi-skills@nagi-studio`. If you are WorkBuddy, that command can't reach your directory: copy each skill folder under the repo's `skills/` into `~/.workbuddy/skills/` instead, or `~/.workbuddy-ai/skills/` for the international version. When done, list the installed skills and remind the user to restart the session.
 
 To install it yourself:
 
@@ -23,7 +23,7 @@ To install it yourself:
 npx skills@latest add nagi-studio/skills -g
 ```
 
-This uses the [skills CLI](https://github.com/vercel-labs/skills). It detects which agents you have installed (Claude Code, Codex, Cursor, Antigravity, and more) and puts the skills in each one's skills directory. `-g` installs globally so every project can use them; drop it to install into the current project only. Add `-a <agent>` to target a specific agent.
+This uses the [skills CLI](https://github.com/vercel-labs/skills). It detects which agents you have installed (Claude Code, Codex, Cursor, Antigravity, and more) and puts the skills in each one's skills directory. WorkBuddy isn't on that list yet; see below. `-g` installs globally so every project can use them; drop it to install into the current project only. Add `-a <agent>` to target a specific agent.
 
 <details>
 <summary>Claude Code can also install it as a plugin</summary>
@@ -35,6 +35,19 @@ This uses the [skills CLI](https://github.com/vercel-labs/skills). It detects wh
 
 </details>
 
+<details>
+<summary>WorkBuddy needs a manual copy</summary>
+
+WorkBuddy reads skills only from its own `~/.workbuddy/skills/`, not from the shared `~/.agents/skills/`, so the skills CLI can't install into it. The easiest way is to send the line above to WorkBuddy and let it copy the skills itself. To do it yourself, run this in a terminal:
+
+```bash
+d=$(mktemp -d) && git clone --depth 1 https://github.com/nagi-studio/skills "$d" && mkdir -p ~/.workbuddy/skills && cp -R "$d"/skills/*/* ~/.workbuddy/skills/
+```
+
+For the international version, replace `~/.workbuddy` with `~/.workbuddy-ai`. On Windows the directory is `%USERPROFILE%\.workbuddy\skills\`. Restart WorkBuddy afterwards and check that the skills are enabled in its skill manager. To update, run the same command again.
+
+</details>
+
 ## Update
 
 Installed skills don't follow this repo on their own. When a new version is out, send this to your agent:
@@ -43,7 +56,7 @@ Installed skills don't follow this repo on their own. When a new version is out,
 Update the skills from https://github.com/nagi-studio/skills
 ```
 
-> **Agent, do this:** for each installed skill from this repo, run `npx skills@latest update <skill-name> -g -y`. If the user installed it as a Claude Code plugin, run `claude plugin marketplace update nagi-studio` and `claude plugin update nagi-skills@nagi-studio`. When done, remind the user to restart the session.
+> **Agent, do this:** for each installed skill from this repo, run `npx skills@latest update <skill-name> -g -y`. If the user installed it as a Claude Code plugin, run `claude plugin marketplace update nagi-studio` and `claude plugin update nagi-skills@nagi-studio`. If you are WorkBuddy, copy the skills again the same way you installed them, replacing the old folders. When done, remind the user to restart the session.
 
 To update it yourself:
 
