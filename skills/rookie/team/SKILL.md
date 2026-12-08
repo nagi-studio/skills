@@ -26,7 +26,7 @@ description: 把活派给别家的模型当子代理，照用户的模型表挑�
 
 ## 无头命令
 
-每条命令结尾都接 `</dev/null`，报告写进 `$OUT`。缺了 `</dev/null`，很多工具会一直等键盘输入。Windows（尤其是 PowerShell 5.1）不能写 `</dev/null`，且有 `.cmd` 执行策略、UTF-8 编码和引号拆参数问题，调用前先读 [references/windows.md](references/windows.md)。
+把报告写进 `$OUT`。有适用于当前 shell 的试跑命令时，直接用表里那条。下面是 Bash 示例，用 `</dev/null` 防止工具一直等键盘输入。Windows PowerShell 不支持这种重定向，调用前先读 [references/windows.md](references/windows.md) 了解 stdin、`.cmd`、编码和引号的写法。
 
 ```bash
 # 只读
