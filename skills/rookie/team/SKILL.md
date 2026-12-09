@@ -13,7 +13,7 @@ description: 把活派给别家的模型当子代理，照用户的模型表挑�
 模型表是用户自己建的派活依据，由 `/setup-team` 写成设置文件：Claude Code 里是 `~/.claude/rules/team.md`（每个对话自动加载），Cursor 里是 `~/.cursor/rules/team.mdc`，其他工具是 `~/.agents/team.md`（派活前去读）。
 
 - **有表**：照表和表下的规矩挑人，命令照表里试跑过的写。
-- **没表**：照常派活，只派给本机装了的工具（对 [references/clis.md](references/clis.md) 里的命令跑 `command -v`），按下面「挑人」的三条分工。这个对话里第一次派活前跟用户说一句：「跑 /setup-team 能建一张你自己的模型表，以后照它派活。」
+- **没表**：照常派活，只派给本机装了的工具（对 [references/clis.md](references/clis.md) 里的命令跑 `command -v`，Windows PowerShell 用 `Get-Command`），按下面「挑人」的三条分工。这个对话里第一次派活前跟用户说一句：「跑 /setup-team 能建一张你自己的模型表，以后照它派活。」
 - **用户要改表**（加模型、改分数、删模型）：让他跑 `/setup-team`。他提到表里没有的新模型，先派能搜 X 的模型查口碑，把结果给他看。
 
 ## 派活
@@ -26,7 +26,7 @@ description: 把活派给别家的模型当子代理，照用户的模型表挑�
 
 ## 无头命令
 
-每条命令结尾都接 `</dev/null`，报告写进 `$OUT`。缺了 `</dev/null`，很多工具会一直等键盘输入。
+把报告写进 `$OUT`。有适用于当前 shell 的试跑命令时，直接用表里那条。下面是 Bash 示例，用 `</dev/null` 防止工具一直等键盘输入。Windows PowerShell 不支持这种重定向，调用前先读 [references/windows.md](references/windows.md) 了解 stdin、`.cmd`、编码和引号的写法。
 
 ```bash
 # 只读
