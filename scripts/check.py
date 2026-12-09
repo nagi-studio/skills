@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""Checks every skill against the repo's mechanical rules. Run before committing: python3 scripts/check.py"""
+# /// script
+# requires-python = ">=3.10"
+# dependencies = []
+# ///
+"""Checks every skill against the repo's mechanical rules. Run before committing: uv run scripts/check.py, or python3 scripts/check.py"""
 
 import json
 import re
@@ -9,13 +13,28 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
 MAX_LINES = 500
 KEBAB = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
+# token 用 re.ASCII：中文属于 \w，不用它的话「密钥是ghp_…」中间没有 \b，会漏掉。
+# 邮箱的用户名和域名允许中文，只有结尾的 \b 按 ASCII 算；git@ 登录名在 has_email 里先去掉。
+EMAIL = re.compile(r"\b[\w.+-]+@(?:[\w-]+\.)+[A-Za-z]{2,}(?a:\b)")
+GIT_LOGIN = re.compile(r"(?<![A-Za-z0-9_.+-])git@")
 PRIVATE = [
     (re.compile(r"/Users/[^/\s]+|/home/[^/\s]+|[A-Z]:\\Users\\"), "本地绝对路径"),
-    (re.compile(r"\b(?!git@)[\w.+-]+@(?:[\w-]+\.)+[a-z]{2,}\b"), "邮箱"),
-    (re.compile(r"\b(sk-[A-Za-z0-9_-]{20,}|ghp_[A-Za-z0-9]{20,}|github_pat_\w{20,}|AKIA[0-9A-Z]{16}|xox[bp]-[\w-]{10,})"), "token 或 API key"),
+    (re.compile(r"\b(sk-[A-Za-z0-9_-]{20,}|ghp_[A-Za-z0-9]{20,}|github_pat_\w{20,}|AKIA[0-9A-Z]{16}|xox[bp]-[\w-]{10,})", re.ASCII), "token 或 API key"),
 ]
 
 errors: list[str] = []
+
+
+def read_utf8(path: Path) -> str:
+    # 写明 UTF-8：中文 Windows 默认按 GBK 读，会崩，或者吞掉紧挨中文的 ASCII。
+    try:
+        return path.read_text(encoding="utf-8")
+    except UnicodeDecodeError as exc:
+        sys.exit(f"{path.relative_to(REPO)}：不是 UTF-8，第 {exc.start + 1} 个字节解不开")
+
+
+def has_email(line: str) -> bool:
+    return EMAIL.search(GIT_LOGIN.sub(" ", line)) is not None
 
 
 def err(path: Path, msg: str) -> None:
@@ -37,14 +56,14 @@ def frontmatter(text: str) -> dict[str, str] | None:
 skills = sorted(
     p.parent for p in (REPO / "skills").glob("*/*/SKILL.md") if "deprecated" not in p.parts
 )
-plugin = json.loads((REPO / ".claude-plugin/plugin.json").read_text())
+plugin = json.loads(read_utf8(REPO / ".claude-plugin/plugin.json"))
 listed = {s.removeprefix("./") for s in plugin.get("skills", [])}
-readmes = {name: (REPO / name).read_text() for name in ("README.md", "README.en.md")}
+readmes = {name: read_utf8(REPO / name) for name in ("README.md", "README.en.md")}
 
 for d in skills:
     rel = d.relative_to(REPO).as_posix()
     md = d / "SKILL.md"
-    text = md.read_text()
+    text = read_utf8(md)
     fm = frontmatter(text)
     if fm is None:
         err(md, "缺 frontmatter")
@@ -64,7 +83,7 @@ for d in skills:
     if not yaml.exists():
         err(d, "缺 agents/openai.yaml")
     else:
-        y = yaml.read_text()
+        y = read_utf8(yaml)
         for key in ("interface:", "display_name:", "short_description:"):
             if key not in y:
                 err(yaml, f"缺 {key.rstrip(':')}")
@@ -83,10 +102,15 @@ for f in sorted(REPO.rglob("*")):
         continue
     if f == Path(__file__).resolve():
         continue
-    for n, line in enumerate(f.read_text(errors="ignore").splitlines(), 1):
+    for n, line in enumerate(read_utf8(f).splitlines(), 1):
         for pat, what in PRIVATE:
             if pat.search(line):
                 err(f, f"第 {n} 行像是{what}")
+        if has_email(line):
+            err(f, f"第 {n} 行像是邮箱")
+
+# 输出编码不是 UTF-8 时（比如 Git 钩子接管道），打不出的字符换成转义，不让报错盖住检查结果。
+sys.stdout.reconfigure(errors="backslashreplace")
 
 if errors:
     print("\n".join(errors))

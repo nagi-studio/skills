@@ -1,2 +1,20 @@
 #!/bin/sh
-exec python3 "$(git rev-parse --show-toplevel)/scripts/check.py"
+# 先用本机 Python 3.10+，没有再交给 uv。Windows 应用商店的 python3 空壳过不了版本检查，会被跳过。
+root=$(git rev-parse --show-toplevel) || exit 1
+script="$root/scripts/check.py"
+export PYTHON_MANAGER_AUTOMATIC_INSTALL=false
+
+try_python() {
+    if "$@" -c 'import sys; sys.exit(sys.version_info < (3, 10))' >/dev/null 2>&1; then
+        exec "$@" "$script"
+    fi
+}
+
+try_python python3
+try_python python
+try_python py -3
+if command -v uv >/dev/null 2>&1; then
+    exec uv run "$script"
+fi
+echo 'check.py 需要 uv 或 Python 3.10+（试过 python3、python、py -3）。' >&2
+exit 1
