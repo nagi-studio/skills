@@ -20,7 +20,7 @@ PowerShell 不支持 `<` 输入重定向，写 `</dev/null` 会直接报语法�
   '@ | codex.cmd exec - -m <模型> -s read-only -o "$outFile"
   if ($LASTEXITCODE -ne 0) { throw "exit $LASTEXITCODE" }
   ```
-- **不需要传 stdin 的无头命令**（如 `codex exec review` 或只需关闭输入流的命令）：喂空串 `"" | <命令>`。
+- **不用从 stdin 读任务的命令**：管道接 `@()`，不送任何内容，输入流直接结束，例如 `@() | codex.cmd exec -s read-only -o "$outFile" review --uncommitted`。不要用 `"" |`，它会送进一个空行。
 
 ## 3. 执行策略与 `.cmd` 垫片
 
@@ -29,13 +29,13 @@ PowerShell 不支持 `<` 输入重定向，写 `</dev/null` 会直接报语法�
 
 ## 4. PowerShell 5.1 编码与 `stderr`
 
-- PowerShell 5.1 默认 `$OutputEncoding` 是 US-ASCII，管道传中文会变成 `????`；默认 `[Console]::OutputEncoding` 是系统 ANSI（中文环境为 GBK/CP936），直接接 UTF-8 标准输出会乱码。
+- PowerShell 5.1 默认 `$OutputEncoding` 是 US-ASCII，管道传中文会变成 `????`；默认 `[Console]::OutputEncoding` 跟随控制台代码页，中文系统通常是 936，也就是 GBK，直接接 UTF-8 标准输出会乱码。`[Console]::OutputEncoding.CodePage` 能查到当前值。
 - 调用前显式设 UTF-8 无 BOM：
   ```powershell
   $OutputEncoding = [System.Text.UTF8Encoding]::new($false)
   [Console]::OutputEncoding = [System.Text.UTF8Encoding]::new($false)
   ```
-- 优先使用工具自带的输出文件参数（如 `codex -o "$outFile"`），再用 `Get-Content $outFile -Raw -Encoding UTF8` 读回。
+- 优先使用工具自带的输出文件参数（如 `codex.cmd exec -o "$outFile"`），再用 `Get-Content $outFile -Raw -Encoding UTF8` 读回。
 - 多数 CLI 会把进度日志打到 `stderr`，先设 `$ErrorActionPreference = 'Continue'`，再显式检查 `$LASTEXITCODE`。
 
 ## 5. 给原生 `.exe` 传长任务（引号与反斜杠）
@@ -50,4 +50,3 @@ PowerShell 不支持 `<` 输入重定向，写 `</dev/null` 会直接报语法�
 - **Antigravity (`agy`)**：
   - `--sandbox` 在 Windows 沙箱不可用时可能仅打日志仍返回 `0`；
   - 无头模式下默认拒绝读取工作区外文件，未加 `--add-dir` 时也可能返回 `0` 并输出空内容或 `no output produced`，收活时务必同时核对 `$LASTEXITCODE` 和报告非空。
-- **符号链接**：Windows 未开启开发者模式时，仓库里的 Unix symlink（如 `CLAUDE.md`）可能被检出为纯文本指针；只影响文档链接，不影响调用。
