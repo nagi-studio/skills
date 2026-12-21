@@ -9,7 +9,7 @@ description: 把活派给腾讯 WorkBuddy Code（命令 `codebuddy`）当子代�
 
 - 装：`npm install -g @tencent-ai/codebuddy-code`（Node 18+）。装完命令是 `codebuddy`，Windows PowerShell 里写 `codebuddy.cmd`。
 - 登录一次：终端跑 `codebuddy`，选 `Log in via Chinese Site`（国内站）或 `Log in via International Site`（国际站），浏览器里授权。国内站走 `copilot.tencent.com`，国际站走 `www.codebuddy.ai`；选哪个站，CLI 和浏览器就要能访问哪个域名。
-- 登录状态在 `%LOCALAPPDATA%\CodeBuddyExtension\Data\Public\auth\`。`-p` 报 `Authentication required` 就是没登录或登录过期。
+- 登录状态存在 `CodeBuddyExtension/Data/Public/auth/` 里，上一级目录看系统：macOS 是 `~/Library/Application Support/`，Windows 是 `%LOCALAPPDATA%\`，Linux 是 `~/.local/share/`。`-p` 报 `Authentication required` 就是没登录或登录过期。
 
 ## 三种参数，按活的类型挑
 
