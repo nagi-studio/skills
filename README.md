@@ -101,7 +101,6 @@ claude plugin update nagi-skills@nagi-studio
 | [`checkup`](./skills/rookie/checkup) | 给 agent 装的 skill、MCP、plugin 和 hook 做体检：统计近 30 天用了几次、常驻占多少上下文（取决于日志读不读得到）、哪些配置已经失效，你确认后再可逆地停用。Codex 和 DeepSeek Harness（DSH）有现成脚本，其他 harness 由 agent 现场找日志；Claude Code 直接用官方 `/doctor`。 | [<img src="./assets/videos/BV1VbytzAE2D.jpg" width="240" alt="📺">](https://www.bilibili.com/video/BV1VbytzAE2D) |
 | [`team`](./skills/rookie/team) | 把活派给别家的 AI 当子代理：让它们查资料、换一家审代码，或者把一个大任务拆开，让几家同时写。照你自己的模型表挑人，还没建表也能照常派。 | [<img src="./assets/videos/BV1R3CwzREs6.jpg" width="240" alt="📺">](https://www.bilibili.com/video/BV1R3CwzREs6) |
 | [`setup-team`](./skills/rookie/setup-team) | 一步步建一张你自己的模型表：查本机装了哪些 AI 工具，问你的订阅和每家擅长什么，打分，再把派活命令都试跑一遍，写成每个新对话自动加载的设置文件，`team` 照它挑人。<br><sub>来源：「单独一个 setup skill 写出设置文件，干活的 skill 读不到就用默认值」这个结构来自 Poteto 的 pstack 里的 [setup-pstack](https://github.com/cursor/plugins/tree/main/pstack/skills/setup-pstack)。</sub> | [<img src="./assets/videos/BV1R3CwzREs6.jpg" width="240" alt="📺">](https://www.bilibili.com/video/BV1R3CwzREs6) |
-| [`workbuddy`](./skills/rookie/workbuddy) | 把活派给腾讯 WorkBuddy Code（命令 `codebuddy`）当子代理：只读查资料、审代码，或动手改一块代码。写清三种参数的区别：`--tools` 工具级只读、`acceptEdits` 只改文件、`-y` 全放行；附 Windows PowerShell 写法和排错。 | — |
 
 ## 维护
 

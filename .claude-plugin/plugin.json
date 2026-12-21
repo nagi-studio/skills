@@ -24,7 +24,6 @@
     "./skills/rookie/tidy",
     "./skills/rookie/checkup",
     "./skills/rookie/team",
-    "./skills/rookie/setup-team",
-    "./skills/rookie/workbuddy"
+    "./skills/rookie/setup-team"
   ]
 }

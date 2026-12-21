@@ -1,4 +1,0 @@
-interface:
-  display_name: "WorkBuddy"
-  short_description: "把活派给腾讯 WorkBuddy Code（codebuddy）当子代理"
-  default_prompt: "让 WorkBuddy 独立审一遍这个改动："

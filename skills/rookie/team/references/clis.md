@@ -22,7 +22,7 @@
 | Qwen Code | `qwen` | `qwen -p "<任务>"` | `--approval-mode plan` | 工具级 | `-m` | `--sandbox` 是容器隔离，不是只读 |
 | 阿里 Qoder CLI | `qoder`，旧名 `qodercli` | `qoder -p "<任务>"` | `--permission-mode dont_ask` | 不严格 | `-m` | `-p` 下 `--permission-mode plan` 不生效；settings 里的放行规则仍能放写入 |
 | 智谱 ZCode | `zcode` | `zcode --prompt "<任务>" --mode plan` | `--mode plan` | 不严格 | 没有参数，在配置文件里改 | 只能从开源仓库自己构建；不写 `--mode` 时默认全自动 |
-| 腾讯 WorkBuddy Code（原 CodeBuddy） | `codebuddy` | `codebuddy -p "<任务>" --output-format json` | `--tools "Read,Grep,Glob,WebFetch,WebSearch"` | 工具级 | `--model` | 写和 shell 工具都不加载；`--permission-mode plan` 也能挡写但不严格；`acceptEdits` 只放编辑、Bash 仍拒；`-y` 全放行；JSON 取 `result`。调用流程见 workbuddy 技能 |
+| 腾讯 WorkBuddy Code（原 CodeBuddy） | `codebuddy` | `codebuddy -p "<任务>" --output-format json` | `--tools "Read,Grep,Glob,WebFetch,WebSearch"` | 工具级 | `--model` | 写和 shell 工具都不加载；`--permission-mode plan` 也能挡写但不严格；`acceptEdits` 只放编辑、Bash 仍拒；`-y` 全放行；JSON 取 `result`。登录、续接和排错见 [workbuddy.md](workbuddy.md) |
 | 字节 TRAE CLI | `traecli` | `traecli exec "<任务>"` | `-s read-only` | 系统级 | `-m` | 2.0 里 `-p` 是 `--profile`；加了 `-y` 只读失效 |
 | 阶跃 Step Code | `step` | `step -p "<任务>"` | `--tools read,grep,find,ls` | 工具级，写和 shell 工具都不加载 | `--model` | `--plan` 不严格，shell 照常能跑 |
 | 小米 MiMo Code | `mimo` | `mimo run "<任务>"` | `--agent plan` | 不严格 | `-m provider/model` | 编辑工具禁用，shell 默认放行 |
