@@ -102,6 +102,12 @@ For people just starting to build things with agents. These are really training 
 | [`team`](./skills/rookie/team) | Hands work to other vendors' AIs as subagents: research, a second-opinion code review from a different vendor, or one big task split up so several write in parallel. Picks models from your own model table, and still delegates before you have one. | [<img src="./assets/videos/BV1R3CwzREs6.jpg" width="240" alt="📺">](https://www.bilibili.com/video/BV1R3CwzREs6) |
 | [`setup-team`](./skills/rookie/setup-team) | Builds your own model table step by step: checks which AI tools you have installed, asks about your subscriptions and what each model is good at, scores them, test-runs every delegation command, and writes a settings file every new session loads, which `team` picks models from.<br><sub>Credit: the structure (a separate setup skill writes a settings file; the working skill falls back to defaults without it) comes from [setup-pstack](https://github.com/cursor/plugins/tree/main/pstack/skills/setup-pstack) in Poteto's pstack.</sub> | [<img src="./assets/videos/BV1R3CwzREs6.jpg" width="240" alt="📺">](https://www.bilibili.com/video/BV1R3CwzREs6) |
 
+## Prompts
+
+Not a skill, nothing to install. Just copy one.
+
+[How to be more ambitious](./ambition) (in Chinese, with the English originals): 22 prompts that ask AI for something big, quoted word for word with sources.
+
 ## Maintaining
 
 ```bash
