@@ -13,11 +13,11 @@
 
 ## Felix Rieseberg
 
-不写代码也能直接用，先从这四条试起。
+在 Anthropic 做 Claude。不写代码也能直接用，先从这四条试起。
 
 ### 这季度变了什么，该怎么办
 
-[出处](https://felixrieseberg.com/how-to-be-more-ambitious-a-tutorial-for-humans-with-models/)
+来源：Felix Rieseberg 的博客文章[《How to be more ambitious: A tutorial for humans with models》](https://felixrieseberg.com/how-to-be-more-ambitious-a-tutorial-for-humans-with-models/)（怎么更有野心：写给用模型的人），2026 年 10 月 13 日
 
 ```text
 告诉我这个季度有什么变化，为什么会变，我们该怎么应对。
@@ -34,7 +34,7 @@ Tell me what changed this quarter, why, and what we should do about it.
 
 ### 哪三个决定最急
 
-[出处](https://felixrieseberg.com/how-to-be-more-ambitious-a-tutorial-for-humans-with-models/)
+来源：Felix Rieseberg 的博客文章[《How to be more ambitious: A tutorial for humans with models》](https://felixrieseberg.com/how-to-be-more-ambitious-a-tutorial-for-humans-with-models/)（怎么更有野心：写给用模型的人），2026 年 10 月 13 日
 
 ```text
 根据你了解到的所有情况，找出眼下最急的三个决定，然后开始想每个决定可以往哪几个方向走，把支持和反对的理由都列出来。
@@ -51,7 +51,7 @@ Work out which three decisions are most urgent in the face of everything you've 
 
 ### 要更深，不要更大
 
-[出处](https://felixrieseberg.com/how-to-be-more-ambitious-a-tutorial-for-humans-with-models/)
+来源：Felix Rieseberg 的博客文章[《How to be more ambitious: A tutorial for humans with models》](https://felixrieseberg.com/how-to-be-more-ambitious-a-tutorial-for-humans-with-models/)（怎么更有野心：写给用模型的人），2026 年 10 月 13 日
 
 ```text
 这个任务我想要的是做得更深，不是做得更大。改写之前，先做四件事：（1）说说这个领域的顶尖专业人士会在这里做什么，而我没有提到；（2）说出他们会从哪些最原始的材料入手，而不是用别人已经替我消化过的东西；（3）说出他们会用的具体方法和工具；（4）说说除了你和我，还有什么能证明结果是对的。然后重写我的提示词，要的就是这些。
@@ -68,7 +68,7 @@ I want a deeper version of this task, not a bigger one. Before rewriting it: (1)
 
 ### 帮我想清楚，先别替我写
 
-[出处](https://felixrieseberg.com/the-slop-machine-is-a-great-editor/)
+来源：Felix Rieseberg 的博客文章[《The slop machine is a great editor》](https://felixrieseberg.com/the-slop-machine-is-a-great-editor/)（废话机器其实是个好编辑），2026 年 12 月 4 日
 
 ```text
 我想写一篇关于 [主题] 的东西，但我还不知道自己到底想说什么。帮我弄明白我自己的想法、信念和观点。时不时用你自己的话，把我的想法讲给我听，让我看清自己到底想说什么。提出我可能漏掉的角度，像一个爱怀疑的读者那样来质疑我。一定要弄清楚读者是谁，我们为什么想让他们读，希望他们读完去做什么。现在先别替我写任何正文。
@@ -93,7 +93,7 @@ T3 Code 的作者。基本都是给现成的代码项目用的。
 
 ### 朋友说这里藏着 10 倍
 
-[出处](https://x.com/theo/status/2136193758953976207)
+来源：Theo（@theo）在 X 上发的帖子，2026 年 12 月 24 日，[打开原帖](https://x.com/theo/status/2136193758953976207)
 
 ```text
 让你的代码库变快（灵感来自 @tobi 的提示词）：
@@ -148,7 +148,7 @@ Periodically check in on the thread (every 1-2 hours) and if it's stalled out, s
 
 ### 不放过任何垃圾代码
 
-[出处](https://x.com/theo/status/2136193762397438207)
+来源：Theo（@theo）在 X 上发的帖子，2026 年 12 月 24 日，[打开原帖](https://x.com/theo/status/2136193762397438207)
 
 ```text
 清掉代码库里的垃圾代码：
@@ -185,7 +185,7 @@ Don't change any code yet. Come back with the types of slop, where they are, how
 
 ### 这些测试一半是垃圾
 
-[出处](https://x.com/theo/status/2136193767246094538)
+来源：Theo（@theo）在 X 上发的帖子，2026 年 12 月 24 日，[打开原帖](https://x.com/theo/status/2136193767246094538)
 
 ```text
 删掉没用的单元测试：
@@ -224,7 +224,7 @@ Don't come back until you have one PR with before and after numbers. If CI wall 
 
 ### 等工具等了多久
 
-[出处](https://x.com/theo/status/2136193757372686745)
+来源：Theo（@theo）在 X 上发的帖子，2026 年 12 月 24 日，[打开原帖](https://x.com/theo/status/2136193757372686745)
 
 ```text
 改进给 agent 用的工具：
@@ -247,7 +247,7 @@ Audit my history using agents in this codebase and find places where tool calls 
 
 ### 哪里在浪费算力
 
-[出处](https://x.com/theo/status/2136193755938222190)
+来源：Theo（@theo）在 X 上发的帖子，2026 年 12 月 24 日，[打开原帖](https://x.com/theo/status/2136193755938222190)
 
 ```text
 先做这一条，它能让你的 agent 同时干更多活：
@@ -270,7 +270,7 @@ Audit my history using agents in this codebase and find places where we were bot
 
 ### AI 的历史记录留够半年
 
-[出处](https://x.com/theo/status/2136193754206015597)
+来源：Theo（@theo）在 X 上发的帖子，2026 年 12 月 24 日，[打开原帖](https://x.com/theo/status/2136193754206015597)
 
 ```text
 这一条很轻松，但很划算，以后做其他几条时都用得上：
@@ -291,7 +291,7 @@ Go through all the agent configs on all my machines for the code agents I use, s
 
 ### 把翻过的车变成考题
 
-[出处](https://x.com/theo/status/2136193760891724100)
+来源：Theo（@theo）在 X 上发的帖子，2026 年 12 月 24 日，[打开原帖](https://x.com/theo/status/2136193760891724100)
 
 ```text
 把你的历史记录变成评测：
@@ -320,7 +320,7 @@ Make sure you actually use Claude Code directly in this eval because I want to t
 
 ### 省钱，也别让用户等
 
-[出处](https://x.com/theo/status/2136193763924226372)
+来源：Theo（@theo）在 X 上发的帖子，2026 年 12 月 24 日，[打开原帖](https://x.com/theo/status/2136193763924226372)
 
 ```text
 省钱，顺便让应用更快：
@@ -357,7 +357,7 @@ When you run out of ideas, ask a fresh subagent "how else can we trim database t
 
 ### 清掉没用的 PR 和 issue
 
-[出处](https://x.com/theo/status/2136193765660610755)
+来源：Theo（@theo）在 X 上发的帖子，2026 年 12 月 24 日，[打开原帖](https://x.com/theo/status/2136193765660610755)
 
 ```text
 清理没用的 PR 和 issue：
@@ -398,7 +398,7 @@ Once I approve, recheck each one for new activity right before closing it. Leave
 
 ### CI 至少快两倍
 
-[出处](https://x.com/theo/status/2136193768747589704)
+来源：Theo（@theo）在 X 上发的帖子，2026 年 12 月 24 日，[打开原帖](https://x.com/theo/status/2136193768747589704)
 
 ```text
 让你的 CI 快很多（也便宜很多）：
@@ -447,7 +447,7 @@ Claude Code 的作者。
 
 ### 修完所有不稳定的测试
 
-[出处](https://x.com/bcherny/status/2135821793848156191)
+来源：Boris Cherny（@bcherny）在 X 上发的帖子，2026 年 12 月 23 日，[打开原帖](https://x.com/bcherny/status/2135821793848156191)
 
 ```text
 不好的提示词：「检查 tests/unit/ 里的每一个单元测试，各跑 5 遍，找出不稳定的测试。把结果记在 results.txt 里。然后开一个新的 agent 逐条核对结果。再把清单给我，我来确认，告诉你修哪些。」
@@ -468,7 +468,7 @@ Good prompt: "fix the root causes for all our flakies. use the data from ci to f
 
 ### 点一下，半秒内打开
 
-[出处](https://x.com/bcherny/status/2135821801209184764)
+来源：Boris Cherny（@bcherny）在 X 上发的帖子，2026 年 12 月 23 日，[打开原帖](https://x.com/bcherny/status/2135821801209184764)
 
 ```text
 「把 CI 时间优化到九成情况下都不超过 5 分钟，并且每周持续调整」
@@ -487,9 +487,11 @@ Good prompt: "fix the root causes for all our flakies. use the data from ci to f
 
 ## poteto
 
+本名 Lauren Tan，React Compiler 核心团队的工程师。
+
 ### 提示词就该有点妄想
 
-[出处](https://x.com/poteto/status/2126754224843473374)
+来源：poteto（@poteto）在 X 上发的帖子，2026 年 11 月 28 日，[打开原帖](https://x.com/poteto/status/2126754224843473374)
 
 ```text
 你的提示词，就该让人觉得有点异想天开
@@ -518,9 +520,9 @@ your prompts should feel a little delusional
 
 Shopify 的 CEO。这条是别人听完播客转述的，不是他自己发的。
 
-### 「朋友说有 10 倍」的出处
+### 「朋友说有 10 倍」是从哪来的
 
-[出处](https://x.com/davidsenra/status/2132138745126363163)
+来源：播客主持人 David Senra（@davidsenra）在 X 上发的帖子，2026 年 12 月 13 日，[打开原帖](https://x.com/davidsenra/status/2132138745126363163)。帖子里转述了 Tobi Lütke 的话。
 
 ```text
 Tobi Lutke 最近有一个特别好用的新提示词：
@@ -561,7 +563,7 @@ And after a while it'll come back saying "I cannot find it. I'm so sorry. I ende
 
 ### 把大部分崩溃的根源找出来
 
-[出处](https://addyo.substack.com/p/how-to-hand-claude-code-bigger-work)
+来源：Addy Osmani 的博客文章[《How to hand Claude Code bigger work》](https://addyo.substack.com/p/how-to-hand-claude-code-bigger-work)（怎么把更大的活交给 Claude Code），2026 年 12 月 27 日
 
 ```text
 看一下 crash-reports/ 里的崩溃报告，找出造成大部分崩溃的原因。每一个都先重现出来，再修好，然后让我看到它不会再发生。最后告诉我，你还缺哪些权限，补上以后你就能每周自己做这件事，不用我管。
@@ -578,7 +580,7 @@ Look at the crash reports in crash-reports/ and find the causes behind most of t
 
 ### 100 毫秒内导出，怎么做随你
 
-[出处](https://addyo.substack.com/p/how-to-hand-claude-code-bigger-work)
+来源：Addy Osmani 的博客文章[《How to hand Claude Code bigger work》](https://addyo.substack.com/p/how-to-hand-claude-code-bigger-work)（怎么把更大的活交给 Claude Code），2026 年 12 月 27 日
 
 ```text
 src/export.js 里的 CSV 导出太慢了。做到 100 毫秒之内导出 20,000 条读数，导出的内容要和现在一样，所有测试也都要照样通过。怎么做到，你来定。给我看前后各花了多少时间。
@@ -595,7 +597,7 @@ The CSV export in src/export.js is too slow. Get an export of 20,000 readings un
 
 ### 先采访我，再动手
 
-[出处](https://addyo.substack.com/p/how-to-hand-claude-code-bigger-work)
+来源：Addy Osmani 的博客文章[《How to hand Claude Code bigger work》](https://addyo.substack.com/p/how-to-hand-claude-code-bigger-work)（怎么把更大的活交给 Claude Code），2026 年 12 月 27 日
 
 ```text
 我想让客户能从这个项目里，把自己的潮汐历史记录下载成 CSV。在你做计划或者写任何东西之前，先看代码，然后就还不清楚的地方来采访我。一次只问一个问题，先问那些我的回答会改变设计的，每个问题都附上你自己最合理的猜测。等剩下的问题已经不重要了，就停下来，总结一下我们定了什么。
@@ -612,7 +614,7 @@ I want to let customers download their tide history as CSV from this project. Be
 
 ### 一个挑错，一个反驳
 
-[出处](https://addyo.substack.com/p/how-to-hand-claude-code-bigger-work)
+来源：Addy Osmani 的博客文章[《How to hand Claude Code bigger work》](https://addyo.substack.com/p/how-to-hand-claude-code-bigger-work)（怎么把更大的活交给 Claude Code），2026 年 12 月 27 日
 
 ```text
 让一个子代理列出 server.js 的所有问题。再让第二个全新的子代理去运行代码，想办法证明每一条都是错的。只给我看那些没被驳倒的，并附上你跑了什么。
