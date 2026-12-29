@@ -106,7 +106,7 @@ claude plugin update nagi-skills@nagi-studio
 
 这个不是 skill，不用安装，复制就能用。
 
-[怎么更有野心](./ambition)：22 条敢跟 AI 要个大的提示词，中文翻译、英文原话、出处都有。
+[怎么更有野心](./prompts/ambition)：22 条敢跟 AI 要个大的提示词，中文翻译、英文原话、出处都有。
 
 ## 维护
 

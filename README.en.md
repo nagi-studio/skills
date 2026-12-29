@@ -106,7 +106,7 @@ For people just starting to build things with agents. These are really training 
 
 Not a skill, nothing to install. Just copy one.
 
-[How to be more ambitious](./ambition) (in Chinese, with the English originals): 22 prompts that ask AI for something big, quoted word for word with sources.
+[How to be more ambitious](./prompts/ambition) (in Chinese, with the English originals): 22 prompts that ask AI for something big, quoted word for word with sources.
 
 ## Maintaining
 
