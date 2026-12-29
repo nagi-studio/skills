@@ -487,7 +487,7 @@ Good prompt: "fix the root causes for all our flakies. use the data from ci to f
 
 ## poteto
 
-本名 Lauren Tan，React Compiler 核心团队的工程师。
+本名 Lauren Tan，在做 Grok Bot，也是 React Compiler 核心团队的一员。
 
 ### 提示词就该有点妄想
 
